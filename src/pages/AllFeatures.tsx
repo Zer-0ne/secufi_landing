@@ -24,6 +24,7 @@ import {
   Search,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import Footer from "../components/Footer";
 
 const AllFeatures = () => {
   const navigate = useNavigate();
@@ -365,6 +366,22 @@ const AllFeatures = () => {
             </p>
           </div>
 
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+            {[
+              "Asset discovery",
+              "Digital vault",
+              "Claim-readiness score",
+              "Nominee & document hygiene",
+            ].map((item) => (
+              <div
+                key={item}
+                className="bg-white/90 border border-gray-200 rounded-2xl p-5 text-center text-sm font-semibold text-gray-700 shadow-sm hover:shadow-lg transition-all"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+
           <div className="flex flex-wrap justify-center gap-3 mb-12">
             {categories.map((cat) => (
               <button
@@ -440,7 +457,7 @@ const AllFeatures = () => {
                 </a>
 
                 <button
-                  onClick={() => navigate("/schedule-demo")}
+                  onClick={() => navigate("/advisor-signup")}
                   className="px-10 py-5 bg-white border-2 border-teal-500 text-teal-600 rounded-2xl font-semibold text-lg hover:bg-teal-50 transition-all duration-300"
                 >
                   Schedule a Demo
@@ -464,6 +481,9 @@ const AllFeatures = () => {
             </div>
           </div>
         </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-6 pb-12">
+        <Footer />
       </div>
     </div>
   );
