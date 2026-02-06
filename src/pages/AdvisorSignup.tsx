@@ -9,9 +9,12 @@ import {
   Sparkles,
   CheckCircle2,
   ArrowLeft,
+  Briefcase,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { submitPartnerSignup } from "../utils/api";
-
+import Navigation from "../components/layout/Navigation";
+import Footer from "../components/landing/Footer";
 
 const AdvisorSignup = () => {
   const navigate = useNavigate();
@@ -30,35 +33,27 @@ const AdvisorSignup = () => {
   const benefits = [
     {
       icon: Eye,
-      title: "See a Unified View",
-      description:
-        "Bring all their holdings in banks, insurers, and mutual funds into a single view",
-      color: "from-teal-500 to-emerald-500",
-      bgColor: "from-teal-50 to-emerald-50",
+      title: "Unified View",
+      description: "Bring all client holdings in banks, insurers, and mutual funds into a single view.",
+      gradient: "from-blue-500 to-indigo-600",
     },
     {
       icon: Bell,
-      title: "Track Policy Details",
-      description:
-        "Get reminders for insurance policies that are about to expire",
-      color: "from-blue-500 to-cyan-500",
-      bgColor: "from-blue-50 to-cyan-50",
+      title: "Smart Alerts",
+      description: "Get reminders for insurance policies expiry and critical portfolio events.",
+      gradient: "from-teal-500 to-emerald-600",
     },
     {
       icon: TrendingUp,
-      title: "Discover New Opportunities",
-      description:
-        "Spot growth opportunities beyond their existing investments",
-      color: "from-orange-500 to-amber-500",
-      bgColor: "from-orange-50 to-amber-50",
+      title: "New Opportunities",
+      description: "Spot growth opportunities beyond existing investments with data-driven insights.",
+      gradient: "from-amber-500 to-orange-600",
     },
     {
       icon: Shield,
-      title: "Enhanced Security",
-      description:
-        "Keep client data secure with bank-grade encryption and compliance",
-      color: "from-emerald-500 to-green-500",
-      bgColor: "from-emerald-50 to-green-50",
+      title: "Bank-Grade Security",
+      description: "Keep client data secure with AES-256 encryption and full compliance.",
+      gradient: "from-emerald-500 to-teal-600",
     },
   ];
 
@@ -106,311 +101,217 @@ const AdvisorSignup = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-emerald-50">
-      <div className="absolute inset-0 opacity-[0.03]">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgb(16, 216, 196) 1px, transparent 0)`,
-            backgroundSize: "50px 50px",
-          }}
-        />
-      </div>
-
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-teal-100/50 to-transparent rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-blue-100/50 to-transparent rounded-full blur-3xl" />
-
-      <div className="relative max-w-7xl mx-auto px-6 py-12">
-        <button
-          onClick={() => navigate("/")}
-          className="inline-flex items-center gap-2 text-gray-600 hover:text-teal-600 transition-colors mb-8 group"
-        >
-          <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-          <span className="font-medium">Back to Home</span>
-        </button>
+    <div className="min-h-screen bg-surface overflow-hidden">
+      <Navigation />
+      
+      <main className="pt-32 pb-20 px-6 max-w-7xl mx-auto relative">
+        {/* Background Elements */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-teal-500/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="grid lg:grid-cols-2 gap-16 items-start">
-          <div>
-            <div className="inline-flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-teal-50 to-emerald-50 border border-teal-200 rounded-full mb-6">
-              <Users className="w-4 h-4 text-teal-600" />
-              <span className="text-sm font-semibold text-teal-700">
-                For Financial Advisors
-              </span>
+          {/* Left Column: Content */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-100 rounded-full mb-8">
+              <Briefcase className="w-4 h-4 text-blue-600" />
+              <span className="font-display text-sm font-bold text-blue-700 tracking-wide uppercase">For Advisors</span>
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-              <span className="text-gray-900">Sign Up and</span>
-              <br />
-              <span className="bg-gradient-to-r from-teal-600 via-emerald-600 to-blue-600 bg-clip-text text-transparent">
-                Grow Your Business
+            <h1 className="font-display text-5xl md:text-6xl font-bold mb-6 leading-tight text-slate-900">
+              Partner with SecuFi & <br />
+              <span className="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
+                Grow Your Practice
               </span>
             </h1>
 
-            <p className="text-xl text-gray-600 mb-12 leading-relaxed">
-              Help your clients get full visibility and make better financial
-              decisions.
+            <p className="font-display text-xl text-slate-500 mb-12 leading-relaxed">
+              Join 500+ top financial advisors who use SecuFi to get unified client visibility and deliver proactive advice.
             </p>
 
-            <div className="mb-12">
-              <div className="flex items-center gap-2 mb-6">
-                <Sparkles className="w-5 h-5 text-teal-600" />
-                <h2 className="text-2xl font-bold text-gray-900">
-                  Benefits for Your Clients
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                {benefits.map((benefit, index) => (
-                  <div
-                    key={index}
-                    className="group bg-white rounded-2xl p-6 border-2 border-gray-200 hover:border-teal-300 transition-all duration-300 shadow-sm hover:shadow-xl"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div
-                        className={`w-12 h-12 rounded-xl bg-gradient-to-br ${benefit.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}
-                      >
-                        <benefit.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-gray-900 mb-1">
-                          {benefit.title}
-                        </h3>
-                        <p className="text-gray-600 leading-relaxed">
-                          {benefit.description}
-                        </p>
-                      </div>
-                    </div>
+            <div className="grid gap-6 mb-12">
+              {benefits.map((benefit, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 + index * 0.1 }}
+                  className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all"
+                >
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${benefit.gradient} flex items-center justify-center flex-shrink-0 shadow-md`}>
+                    <benefit.icon className="w-6 h-6 text-white" />
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-slate-900 mb-1">{benefit.title}</h3>
+                    <p className="text-sm text-slate-500 leading-relaxed">{benefit.description}</p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
+          </motion.div>
 
-            <div className="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-8 border-2 border-teal-200">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center flex-shrink-0">
-                  <Users className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">
-                    Join 500+ Advisors
-                  </h3>
-                  <p className="text-gray-700 leading-relaxed">
-                    Trusted by MFDs, CAs, and financial planners across India to
-                    deliver better outcomes for their clients.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:sticky lg:top-8">
-            <div className="bg-white/95 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border-2 border-gray-200">
+          {/* Right Column: Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:sticky lg:top-32"
+          >
+            <div className="bg-white/80 backdrop-blur-xl rounded-[2rem] p-8 md:p-10 shadow-2xl border border-white/60 relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent pointer-events-none" />
+              
               {!isSuccess ? (
-                <>
+                <div className="relative z-10">
                   <div className="text-center mb-8">
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-teal-100 to-emerald-100 flex items-center justify-center mx-auto mb-4">
-                      <svg
-                        className="w-10 h-10"
-                        viewBox="0 0 200 200"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <circle cx="100" cy="70" r="30" fill="#14b8a6" />
-                        <circle cx="70" cy="130" r="20" fill="#10b981" />
-                        <circle cx="130" cy="130" r="20" fill="#3b82f6" />
-                        <circle cx="100" cy="150" r="15" fill="#f59e0b" />
-                      </svg>
-                    </div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                    <h2 className="font-display text-2xl font-bold text-slate-900 mb-2">
                       Get Started Today
                     </h2>
-                    <p className="text-gray-600">
-                      Fill in your details and we'll reach out shortly
+                    <p className="text-slate-500 text-sm">
+                      Fill in your details and we'll reach out within 24 hours.
                     </p>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-5">
-                    <div>
-                      <label
-                        htmlFor="name"
-                        className="block text-sm font-semibold text-gray-700 mb-2"
-                      >
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-500 focus:outline-none transition-colors text-gray-900"
-                        placeholder="Enter your full name"
-                      />
-                    </div>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="name" className="block text-sm font-bold text-slate-700 mb-1.5">Name *</label>
+                          <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400"
+                            placeholder="Full Name"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="phone" className="block text-sm font-bold text-slate-700 mb-1.5">Phone *</label>
+                          <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleChange}
+                            required
+                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400"
+                            placeholder="+91"
+                          />
+                        </div>
+                      </div>
 
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="block text-sm font-semibold text-gray-700 mb-2"
-                      >
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-500 focus:outline-none transition-colors text-gray-900"
-                        placeholder="your@email.com"
-                      />
-                    </div>
+                      <div>
+                        <label htmlFor="email" className="block text-sm font-bold text-slate-700 mb-1.5">Email *</label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          required
+                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400"
+                          placeholder="advisor@firm.com"
+                        />
+                      </div>
 
-                    <div>
-                      <label
-                        htmlFor="phone"
-                        className="block text-sm font-semibold text-gray-700 mb-2"
-                      >
-                        Phone Number *
-                      </label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-500 focus:outline-none transition-colors text-gray-900"
-                        placeholder="+91 98765 43210"
-                      />
-                    </div>
+                      <div>
+                        <label htmlFor="advisorType" className="block text-sm font-bold text-slate-700 mb-1.5">Role *</label>
+                        <select
+                          id="advisorType"
+                          name="advisorType"
+                          value={formData.advisorType}
+                          onChange={handleChange}
+                          required
+                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all font-medium text-slate-900"
+                        >
+                          <option value="">Select your role</option>
+                          <option value="MUTUAL_FUND_DISTRIBUTOR">Mutual Fund Distributor (MFD)</option>
+                          <option value="CHARTERED_ACCOUNTANT">Chartered Accountant (CA)</option>
+                          <option value="FINANCIAL_PLANNER">Financial Planner</option>
+                          <option value="INSURANCE_ADVISOR">Insurance Advisor</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
 
-                    <div>
-                      <label
-                        htmlFor="advisorType"
-                        className="block text-sm font-semibold text-gray-700 mb-2"
-                      >
-                        I am a *
-                      </label>
-                      <select
-                        id="advisorType"
-                        name="advisorType"
-                        value={formData.advisorType}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-500 focus:outline-none transition-colors text-gray-900 bg-white"
-                      >
-                        <option value="">Select your role</option>
-                        <option value="MUTUAL_FUND_DISTRIBUTOR">
-                          Mutual Fund Distributor (MFD)
-                        </option>
-                        <option value="CHARTERED_ACCOUNTANT">Chartered Accountant (CA)</option>
-                        <option value="FINANCIAL_PLANNER">
-                          Financial Planner
-                        </option>
-                        <option value="INSURANCE_ADVISOR">
-                          Insurance Advisor
-                        </option>
-                        <option value="Other">Other</option>
-                      </select>
-                    </div>
+                      <div>
+                        <label htmlFor="companyName" className="block text-sm font-bold text-slate-700 mb-1.5">Firm Name</label>
+                        <input
+                          type="text"
+                          id="companyName"
+                          name="companyName"
+                          value={formData.companyName}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400"
+                          placeholder="Optional"
+                        />
+                      </div>
 
-                    <div>
-                      <label
-                        htmlFor="companyName"
-                        className="block text-sm font-semibold text-gray-700 mb-2"
-                      >
-                        Company/Firm Name
-                      </label>
-                      <input
-                        type="text"
-                        id="companyName"
-                        name="companyName"
-                        value={formData.companyName}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-500 focus:outline-none transition-colors text-gray-900"
-                        placeholder="Optional"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="message"
-                        className="block text-sm font-semibold text-gray-700 mb-2"
-                      >
-                        Additional Information
-                      </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        rows={3}
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-500 focus:outline-none transition-colors text-gray-900 resize-none"
-                        placeholder="Tell us about your practice (optional)"
-                      />
+                      <div>
+                        <label htmlFor="message" className="block text-sm font-bold text-slate-700 mb-1.5">Additional Info</label>
+                        <textarea
+                          id="message"
+                          name="message"
+                          value={formData.message}
+                          onChange={handleChange}
+                          rows={3}
+                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400 resize-none"
+                          placeholder="Tell us about your practice (optional)"
+                        />
+                      </div>
                     </div>
 
                     {error && (
-                      <div className="bg-red-50 border-2 border-red-200 rounded-xl p-4">
-                        <p className="text-red-700 text-sm font-medium">
-                          {error}
-                        </p>
+                      <div className="bg-red-50 border border-red-100 rounded-xl p-4 flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <span className="text-red-600 font-bold text-xs">!</span>
+                        </div>
+                        <p className="text-red-600 text-sm font-medium">{error}</p>
                       </div>
                     )}
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full px-8 py-4 bg-gradient-to-r from-teal-500 to-emerald-500 rounded-xl font-semibold text-lg text-white transition-all duration-300 transform hover:scale-105 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                      className="w-full px-8 py-4 bg-gradient-to-r from-emerald-400 to-primary rounded-xl font-display font-bold text-lg text-white shadow-lg hover:shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
                     >
-                      {isSubmitting ? "Submitting..." : "Sign Up"}
+                      {isSubmitting ? "Submitting..." : "Sign Up Now"}
                     </button>
 
-                    <p className="text-center text-xs text-gray-500">
-                      By signing up, you agree to our{" "}
-                      <Link
-                        to="/legal#terms"
-                        className="text-teal-600 font-semibold hover:text-teal-700"
-                      >
-                        Terms of Service
-                      </Link>{" "}
-                      and{" "}
-                      <Link
-                        to="/legal#privacy"
-                        className="text-teal-600 font-semibold hover:text-teal-700"
-                      >
-                        Privacy Policy
-                      </Link>
-                      .
+                    <p className="text-center text-xs text-slate-400 mt-4">
+                      By signing up, you agree to our <Link to="/legal#terms" className="text-blue-600 hover:underline">Terms</Link> and <Link to="/legal#privacy" className="text-blue-600 hover:underline">Privacy Policy</Link>.
                     </p>
                   </form>
-                </>
+                </div>
               ) : (
-                <div className="text-center py-12">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-100 to-green-100 flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+                <div className="text-center py-12 relative z-10">
+                  <div className="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-6">
+                    <CheckCircle2 className="w-10 h-10 text-emerald-500" />
                   </div>
-                  <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                    Thank You!
+                  <h2 className="font-display text-3xl font-bold text-slate-900 mb-4">
+                    Request Received!
                   </h2>
-                  <p className="text-lg text-gray-600 mb-8">
-                    We've received your information. Our team will reach out to
-                    you within 24 hours.
+                  <p className="text-slate-500 mb-8 max-w-sm mx-auto">
+                    Thanks for your interest. Our team will review your application and reach out to you within 24 hours.
                   </p>
                   <button
                     onClick={() => navigate("/")}
-                    className="px-8 py-3 bg-gradient-to-r from-teal-500 to-emerald-500 rounded-xl font-semibold text-white hover:shadow-xl transition-all duration-300"
+                    className="px-8 py-3 bg-slate-100 text-slate-900 rounded-xl font-bold hover:bg-slate-200 transition-colors"
                   >
                     Back to Home
                   </button>
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </main>
+
+      <Footer />
     </div>
   );
 };

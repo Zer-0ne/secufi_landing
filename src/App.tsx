@@ -1,10 +1,4 @@
-import Hero from "./components/Hero";
-import Features from "./components/Features";
-import HowItWorks from "./components/HowItWorks";
-import ForAdvisors from "./components/ForAdvisors";
-import CTA from "./components/CTA";
 import { Routes, Route, Navigate } from "react-router-dom";
-import Form from "./components/Form.tsx";
 import AdvisorSignup from "./pages/AdvisorSignup";
 import AllFeatures from "./pages/AllFeatures";
 import About from "./pages/About";
@@ -12,19 +6,67 @@ import Security from "./pages/Security";
 import ForAdvisorsPage from "./pages/ForAdvisorsPage";
 import Legal from "./pages/Legal";
 
+// Components
+import Navigation from "./components/layout/Navigation";
+import {
+  HeroEnhanced,
+  SocialProofBar,
+  ProblemStatement,
+  ProductShowcase,
+  Features,
+  JourneyTimeline,
+  TrustSecurity,
+  Testimonials,
+  ForAdvisors,
+  CTA,
+  Footer,
+  Form
+} from "./components/landing";
+
 function App() {
   return (
     <Routes>
       <Route
         path="/"
         element={
-          <div className="min-h-screen bg-[#0a0a0f] text-white overflow-hidden">
-            <Hero />
-            <Features />
-            <HowItWorks />
-            <ForAdvisors />
-            <CTA />
-          </div>
+          <>
+            <Navigation />
+
+            <div className="min-h-screen bg-surface overflow-hidden">
+              {/* 1. The Promise */}
+              <HeroEnhanced />
+              
+              {/* 2. The Validation */}
+              <SocialProofBar />
+
+              {/* 3. The Why */}
+              <ProblemStatement />
+              
+              {/* 4. The Solution */}
+              <ProductShowcase />
+
+              {/* 5. The How */}
+              <Features />
+              
+              {/* 6. The Process */}
+              <JourneyTimeline />
+
+              {/* 7. Trust & Security (Kept here per request) */}
+              <TrustSecurity />
+              
+              {/* 8. Social Proof */}
+              <Testimonials />
+
+              {/* 9. B2B / Professional Banner */}
+              <ForAdvisors />
+              
+              {/* 10. Final Push */}
+              <CTA />
+
+              {/* 11. Footer */}
+              <Footer />
+            </div>
+          </>
         }
       />
 

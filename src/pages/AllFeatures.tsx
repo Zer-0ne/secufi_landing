@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  ArrowLeft,
   Users,
   Shield,
   Lock,
@@ -10,10 +9,6 @@ import {
   AlertTriangle,
   Building2,
   Wallet,
-  Heart,
-  Home,
-  FileCheck,
-  Share2,
   Bell,
   BarChart3,
   Smartphone,
@@ -22,9 +17,91 @@ import {
   Eye,
   Download,
   Search,
+  FileCheck,
+  Share2,
+  ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import Footer from "../components/Footer";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import Navigation from "../components/layout/Navigation";
+import Footer from "../components/landing/Footer";
+
+const FeatureCard = ({ feature }: { feature: any }) => {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x);
+  const mouseYSpring = useSpring(y);
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["7deg", "-7deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-7deg", "7deg"]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+    x.set(xPct);
+    y.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.div
+      className="group h-full perspective-1000"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ perspective: 1000 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.5 }}
+    >
+      <motion.div
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        className={`relative bg-white/80 backdrop-blur-xl rounded-3xl p-8 h-full border-2 ${feature.borderColor} shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden`}
+      >
+        <motion.div
+          className={`absolute inset-0 bg-gradient-to-br ${feature.bgColor} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
+        />
+        
+        <div className="relative z-10" style={{ transform: "translateZ(30px)" }}>
+          <motion.div
+            className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-6 shadow-lg`}
+            whileHover={{ scale: 1.1, rotate: 5 }}
+          >
+            <feature.icon className="w-7 h-7 text-white" />
+          </motion.div>
+
+          <h3 className="font-display text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">
+            {feature.title}
+          </h3>
+
+          <p className="text-gray-600 mb-6 leading-relaxed text-sm">
+            {feature.description}
+          </p>
+
+          <div className="space-y-3">
+            {feature.benefits.map((benefit: string, idx: number) => (
+              <div key={idx} className="flex items-start gap-3">
+                <CheckCircle className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                <span className="text-sm font-medium text-gray-700">{benefit}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
 
 const AllFeatures = () => {
   const navigate = useNavigate();
@@ -52,8 +129,8 @@ const AllFeatures = () => {
         "Guardian designation for minors",
       ],
       color: "from-teal-500 to-emerald-500",
-      bgColor: "bg-teal-50",
-      borderColor: "border-teal-200",
+      bgColor: "from-teal-50 to-emerald-50",
+      borderColor: "border-teal-100",
     },
     {
       category: "organization",
@@ -68,8 +145,8 @@ const AllFeatures = () => {
         "Portfolio overview dashboard",
       ],
       color: "from-blue-500 to-cyan-500",
-      bgColor: "bg-blue-50",
-      borderColor: "border-blue-200",
+      bgColor: "from-blue-50 to-cyan-50",
+      borderColor: "border-blue-100",
     },
     {
       category: "organization",
@@ -84,8 +161,8 @@ const AllFeatures = () => {
         "Version control & history",
       ],
       color: "from-purple-500 to-pink-500",
-      bgColor: "bg-purple-50",
-      borderColor: "border-purple-200",
+      bgColor: "from-purple-50 to-pink-50",
+      borderColor: "border-purple-100",
     },
     {
       category: "organization",
@@ -100,8 +177,8 @@ const AllFeatures = () => {
         "Maintenance record keeping",
       ],
       color: "from-orange-500 to-amber-500",
-      bgColor: "bg-orange-50",
-      borderColor: "border-orange-200",
+      bgColor: "from-orange-50 to-amber-50",
+      borderColor: "border-orange-100",
     },
     {
       category: "security",
@@ -116,8 +193,8 @@ const AllFeatures = () => {
         "Regular security audits",
       ],
       color: "from-red-500 to-rose-500",
-      bgColor: "bg-red-50",
-      borderColor: "border-red-200",
+      bgColor: "from-red-50 to-rose-50",
+      borderColor: "border-red-100",
     },
     {
       category: "security",
@@ -132,8 +209,8 @@ const AllFeatures = () => {
         "Revocation controls",
       ],
       color: "from-indigo-500 to-purple-500",
-      bgColor: "bg-indigo-50",
-      borderColor: "border-indigo-200",
+      bgColor: "from-indigo-50 to-purple-50",
+      borderColor: "border-indigo-100",
     },
     {
       category: "security",
@@ -148,8 +225,8 @@ const AllFeatures = () => {
         "Document requirement checklists",
       ],
       color: "from-green-500 to-teal-500",
-      bgColor: "bg-green-50",
-      borderColor: "border-green-200",
+      bgColor: "from-green-50 to-teal-50",
+      borderColor: "border-green-100",
     },
     {
       category: "insights",
@@ -164,8 +241,8 @@ const AllFeatures = () => {
         "Progress tracking over time",
       ],
       color: "from-yellow-500 to-orange-500",
-      bgColor: "bg-yellow-50",
-      borderColor: "border-yellow-200",
+      bgColor: "from-yellow-50 to-orange-50",
+      borderColor: "border-yellow-100",
     },
     {
       category: "insights",
@@ -180,8 +257,8 @@ const AllFeatures = () => {
         "Diversification recommendations",
       ],
       color: "from-cyan-500 to-blue-500",
-      bgColor: "bg-cyan-50",
-      borderColor: "border-cyan-200",
+      bgColor: "from-cyan-50 to-blue-50",
+      borderColor: "border-cyan-100",
     },
     {
       category: "insights",
@@ -196,8 +273,8 @@ const AllFeatures = () => {
         "Completion tracking",
       ],
       color: "from-rose-500 to-pink-500",
-      bgColor: "bg-rose-50",
-      borderColor: "border-rose-200",
+      bgColor: "from-rose-50 to-pink-50",
+      borderColor: "border-rose-100",
     },
     {
       category: "insights",
@@ -212,8 +289,8 @@ const AllFeatures = () => {
         "Impact predictions",
       ],
       color: "from-violet-500 to-purple-500",
-      bgColor: "bg-violet-50",
-      borderColor: "border-violet-200",
+      bgColor: "from-violet-50 to-purple-50",
+      borderColor: "border-violet-100",
     },
     {
       category: "sharing",
@@ -228,8 +305,8 @@ const AllFeatures = () => {
         "Instant revocation",
       ],
       color: "from-teal-500 to-cyan-500",
-      bgColor: "bg-teal-50",
-      borderColor: "border-teal-200",
+      bgColor: "from-teal-50 to-cyan-50",
+      borderColor: "border-teal-100",
     },
     {
       category: "sharing",
@@ -244,8 +321,8 @@ const AllFeatures = () => {
         "Emergency broadcasts",
       ],
       color: "from-emerald-500 to-green-500",
-      bgColor: "bg-emerald-50",
-      borderColor: "border-emerald-200",
+      bgColor: "from-emerald-50 to-green-50",
+      borderColor: "border-emerald-100",
     },
     {
       category: "sharing",
@@ -260,8 +337,8 @@ const AllFeatures = () => {
         "Activity tracking",
       ],
       color: "from-blue-500 to-indigo-500",
-      bgColor: "bg-blue-50",
-      borderColor: "border-blue-200",
+      bgColor: "from-blue-50 to-indigo-50",
+      borderColor: "border-blue-100",
     },
     {
       category: "organization",
@@ -276,8 +353,8 @@ const AllFeatures = () => {
         "Search history",
       ],
       color: "from-gray-500 to-slate-500",
-      bgColor: "bg-gray-50",
-      borderColor: "border-gray-200",
+      bgColor: "from-gray-50 to-slate-50",
+      borderColor: "border-gray-100",
     },
     {
       category: "organization",
@@ -292,8 +369,8 @@ const AllFeatures = () => {
         "Scheduled generation",
       ],
       color: "from-slate-500 to-gray-500",
-      bgColor: "bg-slate-50",
-      borderColor: "border-slate-200",
+      bgColor: "from-slate-50 to-gray-50",
+      borderColor: "border-slate-100",
     },
     {
       category: "insights",
@@ -308,8 +385,8 @@ const AllFeatures = () => {
         "Future planning view",
       ],
       color: "from-amber-500 to-yellow-500",
-      bgColor: "bg-amber-50",
-      borderColor: "border-amber-200",
+      bgColor: "from-amber-50 to-yellow-50",
+      borderColor: "border-amber-100",
     },
     {
       category: "security",
@@ -324,8 +401,8 @@ const AllFeatures = () => {
         "Session monitoring",
       ],
       color: "from-pink-500 to-rose-500",
-      bgColor: "bg-pink-50",
-      borderColor: "border-pink-200",
+      bgColor: "from-pink-50 to-rose-50",
+      borderColor: "border-pink-100",
     },
   ];
 
@@ -335,156 +412,112 @@ const AllFeatures = () => {
       : features.filter((f) => f.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-emerald-50">
-      <div className="absolute inset-0 opacity-[0.03]">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `linear-gradient(to right, rgb(16, 216, 196) 1px, transparent 1px), linear-gradient(to bottom, rgb(16, 216, 196) 1px, transparent 1px)`,
-            backgroundSize: "80px 80px",
-          }}
-        />
-      </div>
-
-      <div className="relative">
-        <div className="max-w-7xl mx-auto px-6 py-12">
-          <button
-            onClick={() => navigate("/")}
-            className="group mb-8 flex items-center gap-2 text-gray-600 hover:text-teal-600 transition-colors"
+    <div className="min-h-screen bg-surface overflow-hidden">
+      <Navigation />
+      
+      <div className="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 border border-primary/10 rounded-full mb-6"
           >
-            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-            <span className="font-medium">Back to Home</span>
-          </button>
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="font-display text-sm font-bold text-primary tracking-wide uppercase">Full Capabilities</span>
+          </motion.div>
+          
+          <motion.h1 
+            className="font-display text-5xl md:text-7xl font-bold text-slate-900 mb-6 tracking-tight"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+          >
+            The Complete <br />
+            <span className="bg-gradient-to-r from-emerald-400 to-primary bg-clip-text text-transparent">
+              Financial Operating System
+            </span>
+          </motion.h1>
+          
+          <motion.p 
+            className="font-display text-xl text-slate-500 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            Everything you need to organize, secure, and share your family's legacy. 
+            Built for modern Indian families.
+          </motion.p>
+        </div>
 
-          <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
-              Complete Feature Set
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Everything you need to organize, secure, and manage your family's
-              financial life in one comprehensive platform.
+        {/* Category Filter */}
+        <motion.div 
+          className="flex flex-wrap justify-center gap-3 mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className={`px-6 py-3 rounded-full font-display font-bold text-sm transition-all duration-300 ${
+                activeCategory === cat.id
+                  ? "bg-slate-900 text-white shadow-lg scale-105"
+                  : "bg-white text-slate-600 hover:bg-slate-50 border border-slate-200"
+              }`}
+            >
+              {cat.name}
+            </button>
+          ))}
+        </motion.div>
+
+        {/* Features Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+          {filteredFeatures.map((feature, index) => (
+            <FeatureCard key={index} feature={feature} />
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="relative rounded-[3rem] overflow-hidden bg-slate-900 text-white p-12 md:p-20 text-center">
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-primary/20" />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[100px]" />
+          
+          <div className="relative z-10 max-w-3xl mx-auto">
+            <h2 className="font-display text-4xl md:text-6xl font-bold mb-6">
+              Ready to secure your family's future?
+            </h2>
+            <p className="font-display text-xl text-slate-300 mb-10">
+              Join 10,000+ families who trust SecuFi with their financial legacy.
             </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-            {[
-              "Asset discovery",
-              "Digital vault",
-              "Claim-readiness score",
-              "Nominee & document hygiene",
-            ].map((item) => (
-              <div
-                key={item}
-                className="bg-white/90 border border-gray-200 rounded-2xl p-5 text-center text-sm font-semibold text-gray-700 shadow-sm hover:shadow-lg transition-all"
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <motion.button
+                onClick={() => window.location.href = 'https://my.secufi.in/login'}
+                className="group relative px-8 py-4 bg-gradient-to-r from-emerald-400 to-primary rounded-2xl font-display font-bold text-lg shadow-lg overflow-hidden"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
-                {item}
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
-                  activeCategory === cat.id
-                    ? "bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-lg scale-105"
-                    : "bg-white text-gray-700 hover:shadow-md hover:scale-102 border border-gray-200"
-                }`}
+                <span className="relative z-10 flex items-center gap-2">
+                  Start Free Trial <ArrowRight size={20} />
+                </span>
+              </motion.button>
+              
+              <motion.button
+                onClick={() => navigate('/advisor-signup')}
+                className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl font-display font-bold text-lg hover:bg-white/20 transition-colors"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
-                {cat.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredFeatures.map((feature, index) => (
-              <div
-                key={index}
-                className={`group relative bg-white rounded-2xl p-8 border-2 ${feature.borderColor} hover:shadow-2xl transition-all duration-300 hover:-translate-y-1`}
-              >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br opacity-5 rounded-2xl blur-2xl group-hover:opacity-10 transition-opacity" />
-
-                <div
-                  className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform`}
-                >
-                  <feature.icon className="w-8 h-8 text-white" />
-                </div>
-
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                  {feature.title}
-                </h3>
-
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  {feature.description}
-                </p>
-
-                <div className="space-y-3">
-                  {feature.benefits.map((benefit, idx) => (
-                    <div key={idx} className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-sm text-gray-700">{benefit}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-20 bg-white rounded-3xl p-12 shadow-2xl border-2 border-teal-200">
-            <div className="text-center max-w-3xl mx-auto">
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 mb-6">
-                <Heart className="w-10 h-10 text-white" />
-              </div>
-
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
-                Ready to Get Started?
-              </h2>
-
-              <p className="text-xl text-gray-600 mb-8">
-                Join thousands of families who have organized their financial
-                life with SecuFi. Setup takes just 5 minutes.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="https://my.secufi.in/login"
-                  className="group relative px-10 py-5 bg-gradient-to-r from-teal-500 to-emerald-500 rounded-2xl font-semibold text-lg text-white overflow-hidden transition-all duration-300 transform hover:scale-105 hover:shadow-2xl flex items-center justify-center gap-2"
-                >
-                  <span className="relative z-10">Start Free Trial</span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-teal-600 to-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </a>
-
-                <button
-                  onClick={() => navigate("/advisor-signup")}
-                  className="px-10 py-5 bg-white border-2 border-teal-500 text-teal-600 rounded-2xl font-semibold text-lg hover:bg-teal-50 transition-all duration-300"
-                >
-                  Schedule a Demo
-                </button>
-              </div>
-
-              <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-gray-500">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-teal-500" />
-                  <span>No credit card required</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-teal-500" />
-                  <span>Free 30-day trial</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-teal-500" />
-                  <span>Cancel anytime</span>
-                </div>
-              </div>
+                Schedule Demo
+              </motion.button>
             </div>
           </div>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-6 pb-12">
-        <Footer />
-      </div>
+      
+      <Footer />
     </div>
   );
 };
