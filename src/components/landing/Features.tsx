@@ -1,56 +1,63 @@
 import {
-  FileText,
   Search,
   Shield,
   BarChart3,
   Users,
   CheckCircle,
   ArrowRight,
+  Sparkles,
+  Share2,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
+import type { Variants } from "framer-motion";
 
 const features = [
   {
-    icon: FileText,
-    title: "Family Instructions Pack",
+    icon: Users,
+    title: "Household Blueprint",
     description:
-      "Map family members, beneficiaries and key preferences in a review-ready document for your lawyer/CA—without legal jargon.",
-    highlight: "Legal-ready docs",
-    color: "from-orange-500 to-amber-500",
-    bgColor: "from-orange-50 to-amber-50",
-    iconColor: "text-orange-600",
-    borderColor: "border-orange-200",
-  },
-  {
-    icon: Search,
-    title: "Auto Asset Discovery",
-    description:
-      "With your consent, we read emails, SMS and statements to find accounts, Mutual Funds (via CAS), insurance and investments—automatically.",
-    highlight: "AI-powered scanning",
-    color: "from-emerald-500 to-green-600",
-    bgColor: "from-emerald-50 to-green-50",
-    iconColor: "text-emerald-600",
-    borderColor: "border-emerald-200",
-  },
-  {
-    icon: Shield,
-    title: "Household Map",
-    description:
-      "One view of people, nominees and guardians—link every asset to the right person, clearly.",
-    highlight: "Complete visibility",
+      "One view of people, assets, nominees and critical documents—linked clearly to the right family member.",
+    highlight: "Family map",
+    example: "Example: 'Mom → LIC policy → nominee: Dad'",
     color: "from-teal-500 to-cyan-500",
     bgColor: "from-teal-50 to-cyan-50",
     iconColor: "text-teal-600",
     borderColor: "border-teal-200",
   },
   {
-    icon: CheckCircle,
-    title: "Nominee & KYC Playbooks",
+    icon: Search,
+    title: "Auto Discovery",
     description:
-      "Detect nominee gaps, name/address mismatches and FATCA/CKYC issues—then follow simple steps to fix them.",
+      "With your consent, we scan emails/SMS and statements to find accounts, mutual funds (CAS), insurance and loans—then organise them.",
+    highlight: "AI-powered ingestion",
+    example: "Example: 'Found: HDFC CC statement + 3 MF folios'",
+    color: "from-emerald-500 to-green-600",
+    bgColor: "from-emerald-50 to-green-50",
+    iconColor: "text-emerald-600",
+    borderColor: "border-emerald-200",
+  },
+  {
+    icon: Sparkles,
+    title: "AI Copilot",
+    description:
+      "Proactive checks and simple nudges—nominee gaps, expiring policies, missing documents, and what to fix next.",
+    highlight: "Weekly nudges",
+    example: "Example: '3 gaps found this week'",
+    color: "from-sky-500 to-indigo-500",
+    bgColor: "from-sky-50 to-indigo-50",
+    iconColor: "text-sky-700",
+    borderColor: "border-sky-200",
+    isCopilot: true,
+  },
+  {
+    icon: CheckCircle,
+    title: "Nominee & KYC Fixes",
+    description:
+      "Detect nominee gaps, name/address mismatches, CKYC issues—and follow step-by-step playbooks to resolve them.",
     highlight: "Compliance made easy",
+    example: "Example: '1 folio nominee missing'",
     color: "from-blue-500 to-indigo-500",
     bgColor: "from-blue-50 to-indigo-50",
     iconColor: "text-blue-600",
@@ -60,19 +67,21 @@ const features = [
     icon: BarChart3,
     title: "Tax Pack (FY)",
     description:
-      "Collect capital-gains, interest certificates, premiums and statements—export-ready for your CA or e-filing.",
+      "Collect capital gains, interest certificates, premiums and statements—export-ready for your CA or filing.",
     highlight: "Tax-ready exports",
+    example: "Example: 'FY exports ready for CA'",
     color: "from-cyan-500 to-blue-500",
     bgColor: "from-cyan-50 to-blue-50",
     iconColor: "text-cyan-600",
     borderColor: "border-cyan-200",
   },
   {
-    icon: Users,
-    title: "Claims-Ready Kit",
+    icon: Share2,
+    title: "Emergency-Ready Sharing",
     description:
-      "All documents and instructions your family needs for insurance claims and account transfers—one tap away.",
-    highlight: "Family protection",
+      "Share the right documents with the right family members so they can act fast—hospitalisation, claims, account transfer.",
+    highlight: "Controlled access",
+    example: "Example: 'Share policy + claim contact in 1 tap'",
     color: "from-green-500 to-emerald-500",
     bgColor: "from-green-50 to-emerald-50",
     iconColor: "text-green-600",
@@ -80,7 +89,13 @@ const features = [
   },
 ];
 
-const FeatureCard = ({ feature, index, variants }: { feature: typeof features[0], index: number, variants: any }) => {
+const copilotHighlights = [
+  "Nominee missing in 2 investments",
+  "1 policy renewal due in 12 days",
+  "Dad’s health policy document not shared with family",
+];
+
+const FeatureCard = ({ feature, variants }: { feature: typeof features[0], variants: Variants }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -117,11 +132,11 @@ const FeatureCard = ({ feature, index, variants }: { feature: typeof features[0]
     >
       <motion.div
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className={`relative bg-white/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full border-2 ${feature.borderColor} shadow-lg overflow-hidden transition-colors duration-500 group-hover:bg-white`}
+        className={`relative bg-white/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full border-2 ${feature.borderColor} shadow-lg overflow-hidden transition-colors duration-500 group-hover:bg-white ${feature.isCopilot ? "bg-emerald-50/40 ring-1 ring-emerald-200/80 shadow-emerald-200/60" : ""}`}
       >
         {/* Subtle gradient overlay on hover */}
         <motion.div
-          className={`absolute inset-0 bg-gradient-to-br ${feature.bgColor} rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none`}
+          className={`absolute inset-0 bg-gradient-to-br ${feature.bgColor} rounded-2xl sm:rounded-3xl opacity-0 transition-opacity duration-300 pointer-events-none ${feature.isCopilot ? "group-hover:opacity-50" : "group-hover:opacity-40"}`}
         />
 
         <div className="relative z-10" style={{ transform: "translateZ(50px)" }}>
@@ -137,13 +152,20 @@ const FeatureCard = ({ feature, index, variants }: { feature: typeof features[0]
           </motion.div>
 
           {/* Title */}
-          <h3 className="font-display text-lg sm:text-2xl font-bold mb-2 sm:mb-3 text-text-primary group-hover:text-primary transition-colors duration-300 tracking-tight">
-            {feature.title}
-          </h3>
+          <div className="mb-2 sm:mb-3 flex items-center gap-2">
+            <h3 className="font-display text-lg sm:text-2xl font-bold text-text-primary group-hover:text-primary transition-colors duration-300 tracking-tight">
+              {feature.title}
+            </h3>
+            {feature.isCopilot && <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" aria-hidden="true" />}
+          </div>
 
           {/* Description */}
-          <p className="text-sm sm:text-base text-text-secondary leading-relaxed mb-4 sm:mb-6 group-hover:text-text-secondary/90 transition-colors duration-300">
+          <p className="text-sm sm:text-base text-text-secondary leading-relaxed mb-2 sm:mb-3 group-hover:text-text-secondary/90 transition-colors duration-300">
             {feature.description}
+          </p>
+
+          <p className="text-xs sm:text-sm text-text-secondary/75 leading-relaxed mb-4 sm:mb-6 opacity-100 sm:opacity-0 sm:translate-y-1 transition-all duration-300 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
+            {feature.example}
           </p>
 
           {/* Highlight Badge */}
@@ -180,7 +202,7 @@ const Features = () => {
     },
   };
 
-  const cardVariants = {
+  const cardVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
@@ -238,7 +260,7 @@ const Features = () => {
             transition={{ delay: 0.1, duration: 0.5 }}
           >
             <Shield className="w-4 h-4 text-teal-600" />
-            <span className="text-xs sm:text-sm font-semibold text-teal-700">Comprehensive Protection</span>
+            <span className="text-xs sm:text-sm font-semibold text-teal-700">Guided by AI you control</span>
           </motion.div>
 
           <motion.h2
@@ -248,10 +270,10 @@ const Features = () => {
             transition={{ delay: 0.15, duration: 0.6 }}
           >
             <span className="block text-text-primary mb-2 sm:mb-3">
-              Everything your family needs—
+              Everything your family needs —
             </span>
             <span className="bg-gradient-to-r from-teal-600 via-emerald-600 to-blue-600 bg-clip-text text-transparent">
-              organised & secure
+              organised, secure, and guided
             </span>
           </motion.h2>
 
@@ -261,8 +283,34 @@ const Features = () => {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            From asset discovery and nominee & KYC fixes to claims preparation—guided by AI you control.
+            SecuFi turns scattered accounts and documents into a household financial map. Then your AI Copilot keeps spotting gaps and suggesting next steps—so your family stays ready.
           </motion.p>
+        </motion.div>
+
+        {/* Copilot Preview */}
+        <motion.div
+          className="mb-10 sm:mb-12 md:mb-14"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ delay: 0.25, duration: 0.6 }}
+        >
+          <div className="max-w-4xl mx-auto bg-white/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl border border-white/80 shadow-lg p-5 sm:p-7">
+            <div className="flex items-center gap-2 mb-3 sm:mb-4">
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" aria-hidden="true" />
+              <h3 className="font-display text-lg sm:text-xl font-bold text-text-primary">Copilot highlights</h3>
+            </div>
+            <ul className="space-y-2.5 sm:space-y-3 mb-3 sm:mb-4">
+              {copilotHighlights.map((highlight) => (
+                <li key={highlight} className="flex items-start gap-3 text-sm sm:text-base text-text-secondary">
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-text-secondary/80">
+              Suggestions are private. You approve before sharing or acting.
+            </p>
+          </div>
         </motion.div>
 
         {/* Features Grid */}
@@ -272,8 +320,8 @@ const Features = () => {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          {features.map((feature, index) => (
-            <FeatureCard key={feature.title} feature={feature} index={index} variants={cardVariants} />
+          {features.map((feature) => (
+            <FeatureCard key={feature.title} feature={feature} variants={cardVariants} />
           ))}
         </motion.div>
 
@@ -286,6 +334,7 @@ const Features = () => {
         >
           <motion.button
             onClick={() => navigate("/features")}
+            aria-label="Explore all features"
             className="group relative px-8 sm:px-12 py-4 sm:py-5 bg-gradient-to-r from-emerald-400 to-primary rounded-xl sm:rounded-2xl font-semibold text-base sm:text-lg text-white overflow-hidden shadow-xl inline-flex items-center justify-center gap-2"
             whileHover={{
               scale: 1.05,
