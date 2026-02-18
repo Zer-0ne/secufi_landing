@@ -81,10 +81,7 @@ export default function Navigation() {
                 <img src="/Images/secufi_logo.png" alt="SecuFi Logo" className="w-full h-full object-contain" />
               </div>
             </div>
-            <div className="flex flex-col">
-              <span className="font-display text-xl font-bold text-slate-900 tracking-tight leading-none">SecuFi</span>
-              <span className="text-[9px] font-bold text-primary uppercase tracking-[0.2em] mt-1">Vault</span>
-            </div>
+            <span className="font-display text-xl font-bold text-slate-900 tracking-tight leading-none">SecuFi</span>
           </Link>
 
           {/* Desktop Navigation Links */}
